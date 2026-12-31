@@ -60,7 +60,7 @@ This creates a launcher in `~/.local/bin/hypr-display-manager` and a menu entry.
 A Flatpak manifest lives in `packaging/flatpak/`. Build and install it locally:
 
 ```bash
-flatpak install flathub org.gnome.Sdk//48 org.gnome.Platform//48
+flatpak install flathub org.gnome.Sdk//50 org.gnome.Platform//50
 flatpak-builder --user --install --force-clean build-dir \
   packaging/flatpak/io.github.eliand2002.HyprDisplayManager.yml
 flatpak run io.github.eliand2002.HyprDisplayManager
