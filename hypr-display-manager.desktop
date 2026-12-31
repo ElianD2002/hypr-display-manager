@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Disposición de pantallas
+GenericName=Gestor de monitores
+Comment=Organiza y configura los monitores conectados (Hyprland)
+Exec=hypr-display-manager
+Icon=video-display
+Terminal=false
+Categories=Settings;HardwareSettings;
+Keywords=monitor;display;pantalla;resolucion;hyprland;
+StartupNotify=true
