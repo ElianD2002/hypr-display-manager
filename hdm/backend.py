@@ -65,8 +65,18 @@ _config_kind = None
 
 
 def _hypr_dir() -> Path:
-    base = os.environ.get("XDG_CONFIG_HOME") or (Path.home() / ".config")
-    return Path(base) / "hypr"
+    # Respeta XDG_CONFIG_HOME, pero cae a ~/.config si ahí es donde está Hyprland
+    # (dentro de Flatpak, XDG_CONFIG_HOME apunta al sandbox pero el config del
+    # host vive en ~/.config/hypr).
+    candidates = []
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    if xdg:
+        candidates.append(Path(xdg) / "hypr")
+    candidates.append(Path.home() / ".config" / "hypr")
+    for path in candidates:
+        if path.exists():
+            return path
+    return candidates[-1]
 
 
 def _probe_lua() -> bool:

@@ -776,6 +776,12 @@ class MainWindow(Gtk.ApplicationWindow):
 
         self.autostart_switch = Gtk.Switch()
         self.autostart_switch.set_valign(Gtk.Align.CENTER)
+        if not profiles.autostart_supported():
+            self.autostart_switch.set_sensitive(False)
+            self.autostart_switch.set_tooltip_text(
+                "No disponible dentro de Flatpak: añade «hypr-display-manager --restore» "
+                "al arranque de tu compositor."
+            )
         self.autostart_switch.connect("state-set", self._on_autostart)
         auto_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
         auto_lbl = Gtk.Label(label="Aplicar al iniciar sesión")
@@ -855,6 +861,9 @@ class MainWindow(Gtk.ApplicationWindow):
 
     def _on_autostart(self, switch, state):
         if self._suppress:
+            return False
+        if not profiles.autostart_supported():
+            self._notice("El arranque automático no está disponible dentro de Flatpak.", error=True)
             return False
         if state:
             name = profiles.get_default_name()

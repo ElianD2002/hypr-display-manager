@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.eliand2002.HyprDisplayManager</id>
+
+  <name>Hyprland Display Manager</name>
+  <name xml:lang="es">Disposición de pantallas</name>
+  <summary>Graphical monitor manager for Hyprland</summary>
+  <summary xml:lang="es">Gestor gráfico de monitores para Hyprland</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <developer id="io.github.eliand2002">
+    <name>Elian Martinez</name>
+  </developer>
+
+  <description>
+    <p>
+      A graphical monitor manager for Hyprland, in the style of GNOME's Displays
+      settings. Arrange and configure your displays by dragging them on a canvas:
+      resolution, refresh rate, scale, orientation, primary display and mirroring —
+      without editing configuration files.
+    </p>
+    <p>
+      Works with both the classic Hyprland configuration (hyprland.conf) and
+      Lua-based configurations (such as DMS); the app detects which one you use and
+      applies changes accordingly.
+    </p>
+    <p xml:lang="es">
+      Gestor gráfico de monitores para Hyprland, al estilo de los Ajustes de
+      Pantallas de GNOME. Organiza y configura tus pantallas arrastrándolas en un
+      lienzo: resolución, frecuencia, escala, orientación, pantalla principal y
+      espejo, sin editar archivos de configuración.
+    </p>
+  </description>
+
+  <launchable type="desktop-id">io.github.eliand2002.HyprDisplayManager.desktop</launchable>
+
+  <url type="homepage">https://github.com/ElianD2002/hypr-display-manager</url>
+  <url type="bugtracker">https://github.com/ElianD2002/hypr-display-manager/issues</url>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="1.3.0" date="2026-12-31"/>
+  </releases>
+</component>

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lanzador dentro del sandbox Flatpak.
+exec python3 /app/share/hypr-display-manager/main.py "$@"

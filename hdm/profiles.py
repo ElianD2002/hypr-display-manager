@@ -88,6 +88,15 @@ def set_default(name: str) -> None:
 # --------------------------------------------------------------------------- #
 # Persistencia al iniciar sesión (systemd --user)
 # --------------------------------------------------------------------------- #
+def in_flatpak() -> bool:
+    return Path("/.flatpak-info").exists()
+
+
+def autostart_supported() -> bool:
+    """El arranque vía ``systemd --user`` no funciona en el sandbox de Flatpak."""
+    return not in_flatpak()
+
+
 def autostart_enabled() -> bool:
     return UNIT_FILE.exists()
 

@@ -55,6 +55,29 @@ cd hypr-display-manager
 
 This creates a launcher in `~/.local/bin/hypr-display-manager` and a menu entry.
 
+## Flatpak
+
+A Flatpak manifest lives in `packaging/flatpak/`. Build and install it locally:
+
+```bash
+flatpak install flathub org.gnome.Sdk//48 org.gnome.Platform//48
+flatpak-builder --user --install --force-clean build-dir \
+  packaging/flatpak/io.github.eliand2002.HyprDisplayManager.yml
+flatpak run io.github.eliand2002.HyprDisplayManager
+```
+
+CI builds a `.flatpak` bundle on every push to `main` (see
+`.github/workflows/flatpak.yml`).
+
+**Sandbox notes**
+- `hyprctl` lives on the host and is invoked through `flatpak-spawn --host` (the
+  app ships a `hyprctl` proxy) — granted with `--talk-name=org.freedesktop.Flatpak`.
+- It reads/writes your Hyprland config via `--filesystem=xdg-config/hypr` and the
+  socket via `--filesystem=xdg-run/hypr`.
+- The **Restore at login** switch is disabled inside Flatpak (systemd `--user`
+  units can't be managed from the sandbox); add `hypr-display-manager --restore`
+  to your compositor's autostart instead.
+
 ## Usage
 
 ```bash

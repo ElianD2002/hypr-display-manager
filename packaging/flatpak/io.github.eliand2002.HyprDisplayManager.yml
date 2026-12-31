@@ -1,0 +1,37 @@
+id: io.github.eliand2002.HyprDisplayManager
+runtime: org.gnome.Platform
+runtime-version: "48"
+sdk: org.gnome.Sdk
+command: hypr-display-manager
+
+finish-args:
+  # Ventana Wayland (y X11 como respaldo)
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  # GPU
+  - --device=dri
+  # Socket de Hyprland y su configuración (para DMS/Lua y para leer el estado)
+  - --filesystem=xdg-run/hypr
+  - --filesystem=xdg-config/hypr
+  # hyprctl vive en el host: se invoca con flatpak-spawn --host
+  - --talk-name=org.freedesktop.Flatpak
+
+modules:
+  - name: hypr-display-manager
+    buildsystem: simple
+    build-commands:
+      - install -d /app/share/hypr-display-manager
+      - install -Dm644 main.py /app/share/hypr-display-manager/main.py
+      - cp -r hdm /app/share/hypr-display-manager/
+      - find /app/share/hypr-display-manager -name __pycache__ -type d -exec rm -rf {} +
+      # Lanzador y proxy de hyprctl (hyprctl no está en el runtime)
+      - install -Dm755 packaging/flatpak/hypr-display-manager /app/bin/hypr-display-manager
+      - install -Dm755 packaging/flatpak/hyprctl /app/bin/hyprctl
+      # Integración de escritorio
+      - install -Dm644 packaging/flatpak/io.github.eliand2002.HyprDisplayManager.desktop /app/share/applications/io.github.eliand2002.HyprDisplayManager.desktop
+      - install -Dm644 packaging/flatpak/io.github.eliand2002.HyprDisplayManager.metainfo.xml /app/share/metainfo/io.github.eliand2002.HyprDisplayManager.metainfo.xml
+      - install -Dm644 packaging/flatpak/io.github.eliand2002.HyprDisplayManager.svg /app/share/icons/hicolor/scalable/apps/io.github.eliand2002.HyprDisplayManager.svg
+    sources:
+      - type: dir
+        path: ../..

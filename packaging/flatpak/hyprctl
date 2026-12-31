@@ -1,0 +1,3 @@
+#!/bin/sh
+# hyprctl no está en el runtime de Flatpak: se ejecuta en el host.
+exec flatpak-spawn --host hyprctl "$@"
